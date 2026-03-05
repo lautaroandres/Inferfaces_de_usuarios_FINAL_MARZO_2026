@@ -1,0 +1,254 @@
+<section class="carousel" data-category="">
+
+  <div class="carousel__header">
+    <h1 class="carousel__title">top Action</h1>
+    <div
+        data-component="../components/buttons/arrows.controllers.html">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="row__inner">
+      <!-- JS inyecta películas -->
+    </div>
+  </div>
+
+</section>
+<style>
+/* =========================
+   CAROUSEL CONTAINER
+========================= */
+
+.carousel {
+  width: 100%;
+  margin: 0; /* espacio entre carousels */
+  overflow: visible;
+  position: relative;
+  padding-top: 40px; /* espacio para crecer hacia arriba */
+}
+
+/* =========================
+   HEADER OVERLAY
+========================= */
+
+.carousel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================
+   TITLE (TOP LEFT)
+========================= */
+
+.carousel__title {
+  padding-left: 50px;
+  margin: 0;
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight:light;
+  color: #fff;
+}
+
+
+/* =========================
+   ROW
+========================= */
+
+.row {
+  padding-left: 50px;
+  overflow-x: auto;
+  overflow-y: visible;
+  position: relative;
+  padding-top: 30px;
+  padding-bottom: 30px;
+
+  /* ocultar scrollbar */
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* IE */
+}
+
+.row::-webkit-scrollbar {
+  display: none;              /* Chrome/Safari */
+}
+
+.row__inner {
+  display: flex;
+  align-items: flex-start; /* siempre arriba */
+  gap: 12px;
+}
+
+/* =========================
+   TILE
+========================= */
+
+.tile {
+  position: relative;
+  width: 250px;
+  height: 140px;
+  flex: 0 0 auto;
+  z-index: 1;
+}
+
+.tile__inner {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.4s ease;
+  transform-origin: center center; /* centro real */
+}
+
+.tile__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  border-radius: 8px;
+}
+
+.tile__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================
+   OVERLAY
+========================= */
+
+.tile__overlay {
+  position: absolute;
+  inset: 0;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 60%);
+}
+
+/* =========================
+   TITLE + YEAR
+========================= */
+
+.tile__info {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  font-size: 12px;
+}
+
+.tile__title { 
+  font-weight: 600; 
+}
+
+.tile__year { 
+  opacity: 0.8; 
+}
+
+/* =========================
+   PLAY BUTTON
+========================= */
+
+.tile__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0;
+  transition: 
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  cursor: pointer;
+}
+
+.tile__overlay:hover .tile__play {
+  opacity: 1;
+}
+
+.tile__play:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.tile__play:hover svg path:first-child {
+  fill: #188F0E;
+}
+
+.tile__play:active {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* =========================
+   MORE INFO
+========================= */
+
+.tile__more-info {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  transform: scale(0.7);
+  opacity: 0;
+  transition: 
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  cursor: pointer;
+}
+
+.tile__overlay:hover .tile__more-info {
+  opacity: 1;
+}
+
+.tile__overlay:hover .tile__more-info:active svg path {
+  opacity: 0.5;
+}
+
+.tile__overlay:hover .tile__more-info:active {
+  transform: scale(0.6);
+}
+
+/* =========================
+   NETFLIX HOVER EFFECT
+========================= */
+
+.row__inner:hover .tile {
+  opacity: 0.3;
+}
+
+.row__inner:hover .tile:hover {
+  opacity: 1;
+  z-index: 50;
+}
+
+.row__inner:hover .tile:hover .tile__inner {
+  transform: scale(1.4);
+}
+.tile:hover {
+  z-index: 10;
+}
+
+@media (max-width: 640px) {
+  .arrows__controllers {
+    pointer-events: none;
+    display: none;
+  }
+  
+  .carousel {
+    padding-top: 15px;
+  }
+
+  .carousel__title {
+    margin-top: 8px;
+    font-size: 18px;
+  }
+
+  .row {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .row__inner:hover .tile:hover .tile__inner {
+    transform: scale(1.1);
+  }
+
+}
+</style>

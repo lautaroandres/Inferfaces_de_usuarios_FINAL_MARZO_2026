@@ -1,0 +1,57 @@
+{
+  "id": 101,
+  "username": "lautaro",
+  "email": "lautaro@email.com",
+  "avatar": "avatar_01.jpg",
+  "subscription": {
+    "plan": "Premium",
+    "status": "active",
+    "renewalDate": "2026-02-27"
+  },
+  "preferences": {
+    "language": "English",
+    "subtitles": "Spanish",
+    "autoplay": true,
+    "videoQuality": "4K"
+  },
+  "watchHistory": [
+    {
+      "contentId": 1,
+      "watchedAt": "2026-02-20T22:15:00Z",
+      "progress": 100
+    },
+    {
+      "contentId": 2,
+      "watchedAt": "2026-02-25T21:00:00Z",
+      "progress": 30,
+      "season": 1,
+      "episode": 2
+    }
+  ],
+  "continueWatching": [
+    {
+      "contentId": 2,
+      "season": 1,
+      "episode": 2,
+      "progress": 30,
+      "lastWatchedAt": "2026-02-25T21:00:00Z"
+    }
+  ],
+  "watchlist": [1],
+  "favorites": [1],
+  "ratings": [
+    {
+      "contentId": 1,
+      "rating": 9
+    }
+  ],
+  "notifications": [
+    {
+      "id": 9001,
+      "type": "new_release",
+      "contentId": 2,
+      "isRead": false,
+      "createdAt": "2026-02-26T10:00:00Z"
+    }
+  ]
+}

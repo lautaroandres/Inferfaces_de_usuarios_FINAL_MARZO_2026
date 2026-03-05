@@ -1,0 +1,239 @@
+<nav>
+    <ul>
+        <li class="settings">
+            <div data-component="../components/buttons/settings.logo.html"></div>
+            <h3>Settings</h3>
+            <div data-component="../components/buttons/rightArrow.html"></div>
+        </li>
+        <li class="my-account">
+            <div data-component="../components/buttons/account.logo.html"></div>
+            <h3>Account</h3>
+            <div data-component="../components/buttons/rightArrow.html"></div>
+        </li>
+        <li class="logout">
+            <div data-component="../components/buttons/logout.logo.html"></div>
+            <h3>Log out</h3>
+            <div data-component="../components/buttons/rightArrow.html"></div>
+        </li>
+    </ul>
+    <div data-component="../components/buttons/language.html" class="language-button"></div>
+</nav>
+
+<style>
+/* =====================================================
+   NAV CONTAINER
+===================================================== */
+
+nav {
+    margin-top: -20px;
+    background-color: #000;
+    width: 260px;
+    padding: 20px 20px 30px;
+    position: fixed;
+    top: 80px;
+    left: 0;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    transform: translateY(-10px);
+    opacity: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    transition:
+        transform 0.35s cubic-bezier(.4,0,.2,1),
+        opacity 0.25s ease;
+}
+
+nav.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: none;
+}
+
+/* =====================================================
+   LIST
+===================================================== */
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+/* =====================================================
+   BASE STAGGER STATE (CLOSED)
+===================================================== */
+
+/* Todo oculto por defecto */
+nav li div:first-child,
+nav li h3,
+nav li div:last-child,
+.language-button {
+    opacity: 0;
+}
+
+/* Logos izquierda */
+nav li div:first-child {
+    transform: translateY(-6px) scale(.95);
+    transition:
+        transform 0.35s cubic-bezier(.4,0,.2,1),
+        opacity 0.25s ease;
+}
+
+/* Texto + flecha */
+nav li h3,
+nav li div:last-child {
+    transform: translateY(-6px);
+    transition:
+        transform 0.35s cubic-bezier(.4,0,.2,1),
+        opacity 0.25s ease;
+}
+
+/* Language button */
+.language-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    height: fit-content;
+    cursor: pointer;
+    margin-top: 50px;
+    margin-bottom: 30px;
+
+    transform: translateY(-6px) scale(.95);
+    opacity: 0;
+
+    transition:
+        transform 0.35s cubic-bezier(.4,0,.2,1),
+        opacity 0.25s ease,
+        filter 0.3s ease;
+}
+
+/* =====================================================
+   STAGGER DELAYS (IMPORTANTE: viven en estado base)
+===================================================== */
+
+/* Logos */
+nav li:nth-child(1) div:first-child { transition-delay: .15s; }
+nav li:nth-child(2) div:first-child { transition-delay: .20s; }
+nav li:nth-child(3) div:first-child { transition-delay: .25s; }
+
+/* Texto + flechas */
+nav li:nth-child(1) h3,
+nav li:nth-child(1) div:last-child { transition-delay: .30s; }
+
+nav li:nth-child(2) h3,
+nav li:nth-child(2) div:last-child { transition-delay: .35s; }
+
+nav li:nth-child(3) h3,
+nav li:nth-child(3) div:last-child { transition-delay: .40s; }
+
+/* Language */
+.language-button { transition-delay: .45s; }
+
+/* =====================================================
+   OPEN STATE
+===================================================== */
+
+nav.open li div:first-child,
+nav.open li h3,
+nav.open li div:last-child,
+nav.open .language-button {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* =====================================================
+   NAV ITEMS
+===================================================== */
+
+nav li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 0;
+    cursor: pointer;
+
+    position: relative;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+nav li:hover {
+    transform: translateX(6px);
+    background: rgba(255,255,255,0.05);
+}
+
+nav li:active {
+    transform: translateX(6px) scale(0.97);
+}
+
+/* Línea inferior animada */
+nav li::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    width: 0%;
+    background: white;
+    transition: width 0.3s ease;
+}
+
+nav li:hover::after {
+    width: 100%;
+}
+
+/* =====================================================
+   TEXT
+===================================================== */
+
+nav li h3 {
+    flex: 1;
+    margin: 0 12px;
+    color: white;
+    font-weight: 500;
+}
+
+/* Flecha hover */
+nav li div:last-child {
+    transition: transform 0.25s ease;
+}
+
+nav li:hover div:last-child {
+    transform: translateX(5px);
+}
+
+/* =====================================================
+   LANGUAGE BUTTON INTERACTION
+===================================================== */
+
+.language-button:hover {
+    transform: translateY(0) scale(1.05);
+}
+
+.language-button:active {
+    transform: translateY(0) scale(0.9);
+    border-radius: 6px;
+}
+
+/* SVG transitions */
+.language-button svg {
+    transition: transform 0.3s ease;
+}
+
+.language-button svg path {
+    transition: fill 0.3s ease;
+}
+
+</style>

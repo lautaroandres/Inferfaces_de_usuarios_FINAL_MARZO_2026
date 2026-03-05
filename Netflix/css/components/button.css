@@ -1,0 +1,17 @@
+.arrows__controllers {
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.arrowLeft,
+.arrowRight {
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.arrowLeft:hover,
+.arrowRight:hover {
+  transform: scale(1.1);
+  opacity: 0.8;
+}

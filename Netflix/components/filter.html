@@ -1,0 +1,306 @@
+<section class="filter-panel">
+    <ul>
+        <li class="filter-actions">
+            <button id="filter-search" class="filter-search">Search</button>
+            <button id="filter-clean" class="filter-clean">Clean</button>
+        </li>
+        <li>
+            <h2>Category</h2>
+            <div id="filter-category"></div>
+        </li>
+
+        <li>
+            <h2>Type</h2>
+            <div id="filter-type"></div>
+        </li>
+        <li class="year-section">
+            <h2>Year</h2>
+
+            <div class="year-container">
+                <div class="filter-item year-item">
+                    <input></input>
+                    <div data-component="../components/buttons/cross.logo.html"></div>
+                </div>
+
+                <div class="filter-item year-item">
+                    <input></input>
+                    <div data-component="../components/buttons/cross.logo.html"></div>
+                </div>
+            </div>
+        </li>
+        <li class="duration-section">
+            <h2>Duration</h2>
+
+            <div class="duration-container">
+                <div class="filter-item duration-item">
+                    <input></input>
+                    <div data-component="../components/buttons/cross.logo.html"></div>
+                </div>
+
+                <div class="filter-item duration-item">
+                    <input></input>
+                    <div data-component="../components/buttons/cross.logo.html"></div>
+                </div>
+            </div>
+        </li>
+    </ul>
+</section>
+
+<style>
+/* =========================
+   FILTER PANEL BASE
+========================= */
+
+.filter-panel {
+    position: fixed;
+    top: 82px;
+    margin-left: 280px;
+    width: 250px;
+    height: 400px;
+
+    overflow-y: auto;          /* 🔥 solo scroll vertical */
+    overflow-x: hidden;
+
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    padding: 20px;
+    z-index: 3000;
+
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+}
+
+/* Scroll minimal */
+.filter-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.filter-panel::-webkit-scrollbar-thumb {
+    background: #c3c3c3;
+    border-radius: 10px;
+}
+
+.filter-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Estado abierto */
+body.filter-open .filter-panel {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* =========================
+   LIST RESET
+========================= */
+
+.filter-panel ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #c3c3c3;
+}
+
+.filter-panel button {
+    flex: 1;
+    border: 1px solid #c3c3c3;
+    background: none;
+    padding: 3px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.filter-panel button:active {
+    transform: scale(0.9);
+    color: #FFFFFF;
+    font-weight: bold;
+}
+.filter-panel .filter-search:active {
+    background-color: #188F0E;
+}
+.filter-panel .filter-clean:active {
+    background-color: #B31224;
+}
+/* =========================
+   SECTION TITLES
+========================= */
+
+.filter-panel h2 {
+    color: #c3c3c3;
+    font-size: 20px;
+    font-weight: lighter;
+    text-align: center;
+    margin: 0 0 10px 0;
+}
+
+/* =========================
+   FLEX CONTAINERS
+========================= */
+
+#filter-category,
+#filter-type {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* =========================
+   SEPARATORS (FIXED)
+========================= */
+
+/* 🔥 SOLO una línea debajo de Category */
+.filter-panel ul li:nth-child(2) {
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #c3c3c3;
+}
+
+/* =========================
+   FILTER ITEMS
+========================= */
+
+.filter-item {
+    background-color: #c3c3c3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.filter-item h3 {
+    margin: 0;
+    font-size: 14px;
+    color: #FFFFFF;
+}
+
+.filter-item svg path{
+    stroke: #FFFFFF;
+}
+
+/* =========================
+   SEPARADOR ENTRE TYPE Y YEAR
+========================= */
+
+.filter-panel ul li:nth-child(3) {
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #c3c3c3;
+}
+
+/* =========================
+   YEAR SECTION
+========================= */
+
+.year-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.year-item {
+    background: transparent;
+    border: 1px solid #c3c3c3;
+    padding: 6px 10px;
+    border-radius: 10px;
+}
+.filter-panel input {
+    border: none;
+    width: 50px;
+    color: #c3c3c3;
+}
+.year-container .filter-item svg path, .duration-section .filter-item svg path{
+    stroke: #C3C3C3;
+}
+
+#filter-category .filter-item.active,
+#filter-type .filter-item.active {
+    background-color: #188F0E;
+}
+/* =========================
+   SEPARADOR ENTRE YEAR Y DURATION
+========================= */
+
+.year-section {
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #c3c3c3;
+}
+
+/* =========================
+   DURATION SECTION
+========================= */
+
+.duration-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.duration-item {
+    background: transparent;
+    border: 1px solid #c3c3c3;
+    padding: 6px 10px;
+    border-radius: 10px;
+}
+
+/* =========================
+   INPUT RESET (NO BLUE / NO GREEN)
+========================= */
+
+.filter-panel input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 50px;
+    color: #c3c3c3;
+}
+
+/* quitar highlight al hacer click */
+.filter-panel input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* quitar color al pasar el mouse */
+.filter-panel input:hover {
+    outline: none;
+}
+
+/* también para navegadores como Chrome */
+.filter-panel input:focus-visible {
+    outline: none;
+}
+
+/* =================================================
+   MOBILE RESPONSIVE
+================================================= */
+
+@media (max-width: 640px) {
+    .filter-panel {
+        margin-left: 60px;
+    }
+
+}
+
+</style>

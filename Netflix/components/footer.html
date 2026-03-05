@@ -1,0 +1,176 @@
+<footer>
+    <ul>
+        <li>
+            <h1><a href="">Home</a></h1>
+            <h1>/</h1>
+            <h1><a href="">Discover</a></h1>
+            <h1>/</h1>
+            <h1><a href="">Influence</a></h1>
+            <h1>/</h1>
+            <h1><a href="">Realease</a></h1>
+        </li>
+        <li class="social-icons">
+            <object
+                data="assets/icons/socials.svg" 
+                type="image/svg+xml">
+            </object>
+        </li>
+        <li class="legal">
+            <div>
+                <h3>Privacy policy</h3>
+                <h3>Term of service</h3>
+            </div>
+            <h4>© 2026</h4>
+        </li>
+    </ul>
+</footer>
+
+<style>
+    footer {
+    background-color: #000000;
+    width: 100%;
+    margin-top: 120px;
+}
+
+footer ul {
+    width: 100%;
+    max-width: 1200px;
+    padding: 2rem;
+    list-style: none;
+    margin: 0 auto; /* centra el UL */
+}
+
+footer li {
+    margin-bottom: 2.5rem;
+    display: flex;
+    justify-content: center; /* centra contenido por defecto */
+}
+
+footer h1 {
+    color: white;
+    font-size: 1rem;
+    display: inline-block;
+    margin: 0.5rem;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer .social-icons {
+    display: flex;
+    justify-content: center;
+}
+
+footer .social-icons object {
+    cursor: pointer;
+}
+
+/* 🔥 LA PARTE IMPORTANTE */
+footer .legal {
+    display: flex;
+    justify-content: space-between; /* separa extremos */
+    align-items: center;
+    width: 100%;
+}
+
+footer .legal div {
+    display: flex;
+    gap: 1.5rem;
+    cursor: pointer;
+}
+
+footer .legal h3,
+footer .legal h4 {
+    color: white;
+    margin: 0;
+    font-size: smaller;
+    font-weight: lighter;
+}
+
+footer .legal h3:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+
+    footer {
+        height: 300px;
+    }
+    footer ul {
+    padding: 1.4rem 1.2rem;
+    }
+
+    footer li {
+    margin-bottom: 1.2rem;
+    }
+
+    footer li:last-child {
+    margin-bottom: 0;
+    }
+
+  /* =========================
+     LINKS PRINCIPALES
+  ========================= */
+
+  footer li:first-child {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ocultamos los "/" en mobile */
+  footer li:first-child h1:nth-child(even) {
+    display: none;
+  }
+
+  footer h1 {
+    font-size: 1.1rem;
+    margin: 4px 0;
+  }
+
+  /* =========================
+     SOCIALS (SE QUEDAN IGUAL)
+  ========================= */
+
+  footer .social-icons {
+    margin-top: 10px;
+    line-height: 0;
+  }
+    footer .social-icons object {
+    display: block;
+    margin: 0 auto;
+    max-width: 160px;
+    }
+  /* =========================
+     LEGAL MÁS COMPACTO
+  ========================= */
+
+  footer .legal {
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+
+  footer .legal div {
+    gap: 14px;
+  }
+
+  footer .legal h3 {
+    font-size: 0.8rem;
+  }
+
+  footer .legal h4 {
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+
+}
+
+</style>
