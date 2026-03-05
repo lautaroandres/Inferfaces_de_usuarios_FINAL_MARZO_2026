@@ -10,41 +10,92 @@ export async function initCarousels() {
 
     for (const carousel of carousels) {
 
+      const episodesSeriesId = carousel.dataset.episodes;
       const category = carousel.dataset.category;
+
       const rowInner = carousel.querySelector('.row__inner');
       const titleElement = carousel.querySelector('.carousel__title');
 
       if (!rowInner) continue;
 
       /* =========================
-         SET TITLE FROM CATEGORY
+         SET TITLE
       ========================= */
-      if (titleElement && category) {
 
-        const words = [
-          'Top Movies',
-          'Trending',
-          'Popular',
-          'Top in your Country',
-          'For You'
-        ];
+      if (titleElement) {
 
-        const randomWord = words[Math.floor(Math.random() * words.length)];
+        if (episodesSeriesId) {
+          titleElement.textContent = "Episodes";
+        }
 
-        titleElement.textContent = randomWord;
+        else if (category) {
+
+          const words = [
+            'Top Movies',
+            'Trending',
+            'Popular',
+            'Top in your Country',
+            'For You'
+          ];
+
+          const randomWord = words[Math.floor(Math.random() * words.length)];
+
+          titleElement.textContent = randomWord;
+        }
+
       }
 
       /* =========================
-         FILTER MOVIES BY CATEGORY
+         BUILD ITEMS
       ========================= */
 
-      const movies = category
-        ? data.filter(movie =>
-            movie.genres?.some(
-              g => g.toLowerCase() === category.toLowerCase()
+      let items = [];
+
+      /* ---------- EPISODES ---------- */
+
+      if (episodesSeriesId) {
+
+        const series = data.find(m => m.id == episodesSeriesId);
+
+        if (!series || !series.seasons) continue;
+
+        series.seasons.forEach(season => {
+
+          season.episodes.forEach(ep => {
+
+            items.push({
+              title: `${series.title} - S${season.seasonNumber}E${ep.episodeNumber}`,
+              year: series.metadata.releaseYear,
+              thumbnail: series.images.thumbnail,
+              id: series.id
+            });
+
+          });
+
+        });
+
+      }
+
+      /* ---------- MOVIES ---------- */
+
+      else {
+
+        const movies = category
+          ? data.filter(movie =>
+              movie.metadata?.genres?.some(
+                g => g.toLowerCase() === category.toLowerCase()
+              )
             )
-          )
-        : data;
+          : data;
+
+        items = movies.map(movie => ({
+          title: movie.title,
+          year: movie.metadata.releaseYear,
+          thumbnail: movie.images.thumbnail,
+          id: movie.id
+        }));
+
+      }
 
       rowInner.innerHTML = '';
 
@@ -52,7 +103,7 @@ export async function initCarousels() {
          CREATE TILES
       ========================= */
 
-      movies.forEach(movie => {
+      items.forEach(item => {
 
         const tile = document.createElement('div');
         tile.className = 'tile';
@@ -60,34 +111,39 @@ export async function initCarousels() {
         tile.innerHTML = `
           <div class="tile__inner">
             <div class="tile__media">
+
               <img 
                 class="tile__img" 
-                src="/assets/images/thumbnail/${movie.images.thumbnail}" 
-                alt="${movie.title}"
+                src="/assets/images/thumbnail/${item.thumbnail}" 
+                alt="${item.title}"
               />
+
               <div class="tile__overlay">
+
                 <div class="tile__info">
-                  <span class="tile__title">${movie.title}</span>
-                  <span class="tile__year">${movie.releaseYear}</span>
+                  <span class="tile__title">${item.title}</span>
+                  <span class="tile__year">${item.year}</span>
                 </div>
 
                 <div class="tile__play">
                   <div data-component="../components/buttons/play.html"></div>
                 </div>
 
-              <div class="tile__more-info">
-                <div 
-                  data-component="../components/buttons/info.html"
-                  class="poster-info-button"
-                  data-id="${movie.id}">
+                <div class="tile__more-info">
+                  <div 
+                    data-component="../components/buttons/info.html"
+                    class="poster-info-button"
+                    data-id="${item.id}">
+                  </div>
                 </div>
-              </div>
+
               </div>
             </div>
           </div>
         `;
 
         rowInner.appendChild(tile);
+
       });
 
       /* =========================
@@ -127,7 +183,9 @@ export async function initCarousels() {
     }
 
   } catch (error) {
+
     console.error('Movies fetch error:', error);
+
   }
 
 }

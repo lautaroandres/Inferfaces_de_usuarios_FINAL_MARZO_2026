@@ -559,15 +559,97 @@ export async function initMoviePage() {
 
   if (!movie) return;
 
-  document.getElementById("movie-title").textContent = movie.title;
-  document.getElementById("movie-year").textContent = movie.releaseYear;
-  document.getElementById("movie-description").textContent = movie.synopsis;
+  /* =========================
+     BASIC INFO
+  ========================= */
 
+  document.getElementById("movie-title").textContent = movie.title;
+  document.getElementById("movie-year").textContent =
+    movie.metadata?.releaseYear || "";
+
+  document.getElementById("movie-description").textContent =
+    movie.synopsis || "";
+
+  /* =========================
+     TYPE LOGIC
+  ========================= */
+
+  const durationEl = document.getElementById("movie-duration");
+  const seasonsEl = document.getElementById("movie-seasons");
+
+  if (movie.type === "movie") {
+
+    /* =========================
+       MOVIE → FORMAT MINUTES TO HH:MM:SS
+    ========================= */
+
+    const minutes = movie.metadata?.durationMinutes || 0;
+
+    const hours = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+
+    const formatted = `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:00`;
+
+    durationEl.textContent = formatted;
+
+    if (seasonsEl) seasonsEl.textContent = "";
+
+    document.getElementById("carousel-episodes").textContent =
+    `
+    <div 
+      data-component="./components/carousel.html"
+      data-category="Science Fiction">
+    </div>
+    `;
+
+  }
+
+  if (movie.type === "series") {
+
+    const seasons = movie.seasons || [];
+
+    const totalSeasons = seasons.length;
+
+    let totalEpisodes = 0;
+
+    seasons.forEach(season => {
+      totalEpisodes += season.episodes?.length || 0;
+    });
+
+    seasonsEl.textContent =
+      `${totalSeasons} Season${totalSeasons !== 1 ? "s" : ""}`;
+
+    if (totalEpisodes > 10) {
+      seasonsEl.textContent += ` (+10 Episodes)`;
+    } else {
+      seasonsEl.textContent += ` (${totalEpisodes} Episodes)`;
+    }
+
+    durationEl.textContent = "";
+
+    const container = document.getElementById("carousel-episodes");
+
+    container.innerHTML = `
+      <div 
+        data-component="../components/carousel.html"
+        data-episodes="${movie.id}">
+      </div>
+    `;
+
+    await window.__reloadComponents(container);
+  }
+
+  /* =========================
+     BACKDROP IMAGE
+  ========================= */
 
   const backdrop = document.querySelector(".movie-backdrop");
 
-  backdrop.style.backgroundImage =
-    `url(../assets/images/thumbnail/${movie.images.thumbnail})`;
+  if (backdrop) {
+    backdrop.style.backgroundImage =
+      `url(../assets/images/thumbnail/${movie.images.thumbnail})`;
+  }
+
 }
 
 /* =========================

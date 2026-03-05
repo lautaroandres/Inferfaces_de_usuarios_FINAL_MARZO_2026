@@ -6,16 +6,14 @@
 
     <div class="movie-backdrop"></div>
 
-    <div class="movie-content">
-
       <div class="movie-info">
 
         <h1 id="movie-title"></h1>
 
         <div class="movie-meta">
-          <span id="movie-year"></span>
-          <span id="movie-duration"></span>
-          <span id="movie-seasons"></span>
+          <h3 id="movie-year"></h3>
+          <h3 id="movie-duration"></h3>
+          <h3 id="movie-seasons"></h3>
         </div>
 
         <div class="movie-actions">
@@ -30,11 +28,13 @@
 
       </div>
 
-    </div>
-
   </div>
 
 </section>
+
+<div
+  id="carousel-episodes">
+</div>
 
 <div 
   data-component="./components/carousel.html"
@@ -42,6 +42,7 @@
 </div>
 
 <style>
+
 /* ==============================
    MOVIE PAGE
 ============================== */
@@ -51,7 +52,6 @@
   color: #fff;
 }
 
-
 /* ==============================
    HERO
 ============================== */
@@ -59,10 +59,9 @@
 .movie-hero {
   position: relative;
   width: 100%;
-  min-height: 70vh;
+  min-height: 90vh;
   overflow: hidden;
 }
-
 
 /* ==============================
    BACKDROP
@@ -72,74 +71,99 @@
   position: absolute;
   inset: 0;
 
-  background-size: cover;
-  background-position: center;
+  background-size: 100% auto;
+  background-position: top center;
   background-repeat: no-repeat;
 
   z-index: 1;
 }
 
-/* gradient overlay */
+/* 🌙 MÁSCARA EQUILIBRADA - LUNA (Izquierda + Abajo en igualdad) */
 
-.movie-backdrop::after {
+.movie-backdrop::before {
   content: "";
   position: absolute;
   inset: 0;
 
-  background: linear-gradient(
-    to right,
-    rgba(0,0,0,0.96) 0%,
-    rgba(0,0,0,0.85) 25%,
-    rgba(0,0,0,0.55) 50%,
-    rgba(0,0,0,0) 80%
-  );
+  background: 
+    /* 🔥 sombra desde abajo */
+    linear-gradient(
+      to top,
+      rgba(0,0,0,1) 0%,
+      rgba(0,0,0,0.95) 15%,
+      rgba(0,0,0,0.75) 30%,
+      rgba(0,0,0,0) 55%
+    ),
+
+    linear-gradient(
+      to right,
+      rgba(0,0,0,1) 0%,        /* 🔥 100% negro en el borde */
+      rgba(0,0,0,1) 25%,       /* 🔥 mantiene negro fuerte */
+      rgba(0,0,0,0.7) 35%,      /* 🔥 empieza transición */
+      rgba(0,0,0,0.2) 45%,      
+      rgba(0,0,0,0) 60%         /* 🚀 se limpia rápido */
+    );
+
+
+  z-index: 1;
 }
-
-
 /* ==============================
-   CONTENT
+   MOVIE INFO CONTAINER
 ============================== */
 
-.movie-content {
+.movie-info {
+  max-width: 400px;        /* 🔥 ancho definido */
+  text-align: left;         /* alineación limpia */
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
   position: relative;
   z-index: 2;
 
-  max-width: 640px;
-
   padding: 140px 60px 80px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
 }
 
-
+/* Justifica el texto del párrafo */
+.movie-info p {
+  text-align: justify;
+  line-height: 1.6;
+}
 /* ==============================
    TITLE
 ============================== */
 
 .movie-info h1 {
-  font-size: 48px;
+  font-size: 36px;
   font-weight: 800;
   margin: 0;
   letter-spacing: -0.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-
 /* ==============================
-   META DATA
+   META DATA (AJUSTADO)
 ============================== */
 
 .movie-meta {
   display: flex;
-  gap: 18px;
+  gap: 3px;
 
   font-size: 14px;
   font-weight: 500;
 
   opacity: 0.8;
+
+  max-width: 200px; /* 🔥 límite obligatorio */
 }
 
+.movie-meta h3 {
+  font-size: medium;
+  font-weight: lighter;
+  display: block;
+  white-space: nowrap;
+}
 
 /* ==============================
    ACTION BUTTONS
@@ -148,24 +172,22 @@
 .movie-actions {
   display: flex;
   align-items: center;
+  justify-content: center;
+  
   gap: 28px;
   margin-top: 6px;
 }
-
-/* contenedor del componente */
 
 .movie-actions > div {
   position: relative;
   display: inline-block;
 }
 
-/* SVG button */
-
 .movie-actions svg {
   display: block;
+  transform: scale(1.2);
+  cursor: pointer;
 }
-
-/* texto sobre el botón */
 
 .movie-actions h2 {
   position: absolute;
@@ -180,9 +202,8 @@
 
   margin: 0;
 
-  pointer-events: none; /* no bloquea el click */
+  pointer-events: none;
 }
-
 
 /* ==============================
    DESCRIPTION
@@ -192,8 +213,10 @@
   font-size: 15px;
   line-height: 1.7;
 
-  max-width: 520px;
+  max-width: 300px;
 
   opacity: 0.9;
 }
+
+</style>
 </style>
