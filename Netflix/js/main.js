@@ -1,4 +1,5 @@
 import { initCarousels } from './carousel.js';
+import { initEpisodesCarousel } from './carouselEpisodes.js';
 import { initHero } from './hero.js';
 import { initSearchPage, initMoviePage, getPageFromUrl } from './app.js';
 
@@ -19,6 +20,7 @@ export function initModules() {
   if (page === "movie") {
     initMoviePage();
     initCarousels();
+    initEpisodesCarousel();
   }
 
 }

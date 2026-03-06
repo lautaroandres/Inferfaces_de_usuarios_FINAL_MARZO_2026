@@ -41,7 +41,7 @@
     "type": "series",
     "metadata": {
       "genres": ["Drama", "Action"],
-      "releaseYear": 2025,
+      "releaseYear": 2026,
       "ageRating": "TV-MA",
       "language": "English",
       "subtitles": ["English", "Spanish"]
@@ -443,7 +443,7 @@
     "type": "movie",
     "metadata": {
       "genres": ["Action", "Thriller"],
-      "releaseYear": 2011,
+      "releaseYear": 2026,
       "durationMinutes": 247,
       "rating": 8.1,
       "ageRating": "R",

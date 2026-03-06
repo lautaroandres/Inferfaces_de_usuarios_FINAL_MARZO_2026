@@ -1,6 +1,6 @@
 export async function initCarousels() {
 
-  const carousels = document.querySelectorAll('#app .carousel');
+  const carousels = document.querySelectorAll('.carousel');
   if (!carousels.length) return;
 
   try {
@@ -10,7 +10,6 @@ export async function initCarousels() {
 
     for (const carousel of carousels) {
 
-      const episodesSeriesId = carousel.dataset.episodes;
       const category = carousel.dataset.category;
 
       const rowInner = carousel.querySelector('.row__inner');
@@ -24,78 +23,38 @@ export async function initCarousels() {
 
       if (titleElement) {
 
-        if (episodesSeriesId) {
-          titleElement.textContent = "Episodes";
-        }
+        const words = [
+          'Top Movies',
+          'Trending',
+          'Popular',
+          'Top in your Country',
+          'For You'
+        ];
 
-        else if (category) {
+        const randomWord = words[Math.floor(Math.random() * words.length)];
 
-          const words = [
-            'Top Movies',
-            'Trending',
-            'Popular',
-            'Top in your Country',
-            'For You'
-          ];
-
-          const randomWord = words[Math.floor(Math.random() * words.length)];
-
-          titleElement.textContent = randomWord;
-        }
+        titleElement.textContent = randomWord;
 
       }
 
       /* =========================
-         BUILD ITEMS
+         FILTER MOVIES
       ========================= */
 
-      let items = [];
-
-      /* ---------- EPISODES ---------- */
-
-      if (episodesSeriesId) {
-
-        const series = data.find(m => m.id == episodesSeriesId);
-
-        if (!series || !series.seasons) continue;
-
-        series.seasons.forEach(season => {
-
-          season.episodes.forEach(ep => {
-
-            items.push({
-              title: `${series.title} - S${season.seasonNumber}E${ep.episodeNumber}`,
-              year: series.metadata.releaseYear,
-              thumbnail: series.images.thumbnail,
-              id: series.id
-            });
-
-          });
-
-        });
-
-      }
-
-      /* ---------- MOVIES ---------- */
-
-      else {
-
-        const movies = category
-          ? data.filter(movie =>
-              movie.metadata?.genres?.some(
-                g => g.toLowerCase() === category.toLowerCase()
-              )
+      const movies = category
+        ? data.filter(movie =>
+            movie.metadata?.genres?.some(
+              g => g.toLowerCase() === category.toLowerCase()
             )
-          : data;
+          )
+        : data;
 
-        items = movies.map(movie => ({
-          title: movie.title,
-          year: movie.metadata.releaseYear,
-          thumbnail: movie.images.thumbnail,
-          id: movie.id
-        }));
-
-      }
+      const items = movies.map(movie => ({
+        title: movie.title,
+        year: movie.metadata?.releaseYear,
+        thumbnail: movie.images?.thumbnail,
+        id: movie.id
+      }));
 
       rowInner.innerHTML = '';
 

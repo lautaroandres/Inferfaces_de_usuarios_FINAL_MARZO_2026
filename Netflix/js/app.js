@@ -1,5 +1,7 @@
 import { load } from './loader.js';
 import { initModules } from './main.js';
+import { initCarousels } from './carousel.js';
+import { initEpisodesCarousel, generateHTML } from './carouselEpisodes.js';
 
 /* =========================
    CARGA LAYOUT FIJO
@@ -564,81 +566,68 @@ export async function initMoviePage() {
   ========================= */
 
   document.getElementById("movie-title").textContent = movie.title;
+
   document.getElementById("movie-year").textContent =
     movie.metadata?.releaseYear || "";
 
   document.getElementById("movie-description").textContent =
     movie.synopsis || "";
 
-  /* =========================
-     TYPE LOGIC
-  ========================= */
-
   const durationEl = document.getElementById("movie-duration");
   const seasonsEl = document.getElementById("movie-seasons");
 
+  const container = document.getElementById("carousel-episodes");
+
+  /* =========================
+     MOVIE TYPE
+  ========================= */
+
   if (movie.type === "movie") {
 
-    /* =========================
-       MOVIE → FORMAT MINUTES TO HH:MM:SS
-    ========================= */
+    durationEl.textContent =
+      movie.metadata?.duration ? `${movie.metadata.duration} min` : "";
 
-    const minutes = movie.metadata?.durationMinutes || 0;
-
-    const hours = Math.floor(minutes / 60);
-    const mins = minutes % 60;
-
-    const formatted = `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:00`;
-
-    durationEl.textContent = formatted;
-
-    if (seasonsEl) seasonsEl.textContent = "";
-
-    document.getElementById("carousel-episodes").textContent =
-    `
-    <div 
-      data-component="./components/carousel.html"
-      data-category="Science Fiction">
-    </div>
-    `;
-
-  }
-
-  if (movie.type === "series") {
-
-    const seasons = movie.seasons || [];
-
-    const totalSeasons = seasons.length;
-
-    let totalEpisodes = 0;
-
-    seasons.forEach(season => {
-      totalEpisodes += season.episodes?.length || 0;
-    });
-
-    seasonsEl.textContent =
-      `${totalSeasons} Season${totalSeasons !== 1 ? "s" : ""}`;
-
-    if (totalEpisodes > 10) {
-      seasonsEl.textContent += ` (+10 Episodes)`;
-    } else {
-      seasonsEl.textContent += ` (${totalEpisodes} Episodes)`;
-    }
-
-    durationEl.textContent = "";
-
-    const container = document.getElementById("carousel-episodes");
+    seasonsEl.textContent = "";
 
     container.innerHTML = `
       <div 
         data-component="../components/carousel.html"
-        data-episodes="${movie.id}">
+        data-category="Science Fiction">
       </div>
     `;
 
     await window.__reloadComponents(container);
+
+    await initCarousels();
   }
 
+  /* =========================
+     SERIES TYPE
+  ========================= */
+
+  if (movie.type === "series") {
+
+    const seasons = movie.seasons || [];
+    const totalSeasons = seasons.length;
+
+    let episodesNumber = 0;
+
+    if (totalSeasons === 1) {
+      episodesNumber = seasons[0].episodes?.length || 0;
+    }
+
+    seasonsEl.textContent =
+      `Season${totalSeasons !== 1 ? "s" : ""} ${totalSeasons}` +
+      (episodesNumber ? ` (${episodesNumber} episodes)` : "");
+
+    durationEl.textContent = "";
+
+    container.innerHTML = await generateHTML(movie.id);
+
+    await window.__reloadComponents(container);
+
+    await initEpisodesCarousel();
+  }
   /* =========================
      BACKDROP IMAGE
   ========================= */
@@ -646,8 +635,10 @@ export async function initMoviePage() {
   const backdrop = document.querySelector(".movie-backdrop");
 
   if (backdrop) {
+
     backdrop.style.backgroundImage =
       `url(../assets/images/thumbnail/${movie.images.thumbnail})`;
+
   }
 
 }
