@@ -499,7 +499,7 @@ function renderSearchResults(movies) {
       <div class="poster-info">
         <div class="poster-info-text">
           <h2>${movie.title}</h2>
-          <h3>${movie.releaseYear}</h3>
+          <h3>${movie.metadata.releaseYear}</h3>
         </div>
       </div>
 
